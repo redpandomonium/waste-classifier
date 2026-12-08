@@ -20,6 +20,7 @@ waste_classifier/     the Python package
     evaluate.py       accuracy, precision/recall, confusion matrix
     export_tflite.py  Keras -> TF Lite, plus a Keras-vs-TF Lite check
 dashboard/app.py      Streamlit dashboard
+flutter_app/          the KTSustainability phone app
 eda/                  dataset analysis and model comparison notebooks + figures
 models/               the shared TF Lite model, labels and its metrics
 notebooks/            Colab notebook for fine-tuning on a free GPU
@@ -70,8 +71,8 @@ streamlit run dashboard/app.py
 
 "Save this run as the app model" writes `waste_classifier.tflite` and
 `waste_classifier.keras` to `outputs/`. To share a new model with the team, copy
-the `.tflite`, `labels.txt` and `metrics.json` from `outputs/` into `models/`
-and commit them.
+the `.tflite`, `labels.txt` and `metrics.json` from `outputs/` into `models/`,
+copy the `.tflite` into `flutter_app/assets/models/` as well, and commit them.
 
 ## Training from the command line
 

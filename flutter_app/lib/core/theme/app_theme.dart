@@ -8,6 +8,7 @@ abstract final class AppColors {
   static const text = Color(0xFFF7F7F7);
   static const muted = Color(0xFF9B9B9B);
   static const success = Color(0xFF4ECB71);
+  static const warning = Color(0xFFFFB74D);
 }
 
 abstract final class AppTheme {

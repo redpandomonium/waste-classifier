@@ -21,3 +21,6 @@ venv/
 # Claude Code / agent config
 .claude/
 .agents/
+
+# ...and the copy bundled with the phone app
+!flutter_app/assets/models/*.tflite

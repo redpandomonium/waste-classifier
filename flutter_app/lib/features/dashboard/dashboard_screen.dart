@@ -67,7 +67,7 @@ class SustainabilityDashboardScreen extends StatelessWidget {
                         ),
                         SizedBox(height: 3),
                         Text(
-                          'Preview the guided disposal flow',
+                          'Is it organic or recyclable?',
                           style: TextStyle(
                             color: AppColors.muted,
                             fontSize: 14,

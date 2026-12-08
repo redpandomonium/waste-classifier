@@ -1,17 +1,33 @@
-# kt_sustainability
+# KTSustainability app
 
-A new Flutter project.
+Flutter app that tells you whether an item is organic or recyclable from a
+photo, and how to dispose of it. The model runs on the device; photos are not
+uploaded.
 
-## Getting Started
+```bash
+flutter pub get
+flutter run
+flutter test
+```
 
-This project is a starting point for a Flutter application.
+## What is real and what is not
 
-A few resources to get you started if this is your first Flutter project:
+| Part | Status |
+| --- | --- |
+| Camera and photo picker | Real |
+| Organic / Recyclable label and confidence | Real, from the bundled TF Lite model |
+| Disposal steps | General guidance per category, not local rules |
+| Second-photo verification, points | Simulated |
+| Leaderboard, impact | Placeholders until KTP Life is connected |
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+Below 90% confidence the app asks for another photo instead of showing a label.
+The threshold is `Classification.minimumConfidence` in
+`lib/features/scan/waste_classifier.dart`.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Scanning works in the phone and desktop apps, not in a browser. Desktop has no
+camera button, only the photo picker.
+
+## Updating the model
+
+Copy `../models/waste_classifier.tflite` to `assets/models/`. A test fails if
+the two files differ.
